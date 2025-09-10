@@ -1,0 +1,8 @@
+.project
+/build/
+/.gradle/
+/.idea/
+/.settings/
+/target/
+/.classpath
+/bin/

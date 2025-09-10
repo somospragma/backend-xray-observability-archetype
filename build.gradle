@@ -1,0 +1,83 @@
+plugins {
+    id 'java-library'
+    id 'maven-publish'
+}
+
+group = 'com.pragma.observability'
+version = '0.0.1-SNAPSHOT'
+description = 'Librería compartida con la implementación base de X-Ray'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+ext {
+    springBootVersion = '3.3.0'
+    awsSdkVersion     = '1.12.700'
+    xraySdkVersion    = '2.14.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot
+    api "org.springframework.boot:spring-boot-autoconfigure:${springBootVersion}"
+    api "org.springframework:spring-context:6.1.0"
+    api "org.springframework:spring-aop:6.1.0"
+    
+    // AspectJ para @XRayTraced
+    implementation "org.aspectj:aspectjweaver:1.9.22"
+
+    // AWS X-Ray
+    api "com.amazonaws:aws-xray-recorder-sdk-core:${xraySdkVersion}"
+    api "com.amazonaws:aws-xray-recorder-sdk-slf4j:${xraySdkVersion}"
+
+    // Servlet API
+    compileOnly "jakarta.servlet:jakarta.servlet-api:6.0.0"
+
+    // SLF4J
+    compileOnly "org.slf4j:slf4j-api:2.0.16"
+
+    // Testing
+    testImplementation "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+    testImplementation "jakarta.servlet:jakarta.servlet-api:6.0.0"
+    testImplementation "org.mockito:mockito-core:5.13.0"
+    testImplementation "org.assertj:assertj-core:3.26.0"
+}
+
+publishing {
+    publications {
+        maven(MavenPublication) {
+            from components.java
+            
+            pom {
+                name = 'Backend X-Ray Observability Archetype'
+                description = 'Librería compartida para observabilidad con AWS X-Ray'
+                url = 'https://github.com/pragma/backend-xray-observability-archetype'
+                
+                licenses {
+                    license {
+                        name = 'MIT License'
+                        url = 'https://opensource.org/licenses/MIT'
+                    }
+                }
+                
+                developers {
+                    developer {
+                        id = 'pragma-team'
+                        name = 'Pragma Team'
+                        email = 'team@pragma.com'
+                    }
+                }
+            }
+        }
+    }
+    
+    repositories {
+        mavenLocal()
+    }
+}

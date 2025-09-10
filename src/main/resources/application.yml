@@ -1,0 +1,14 @@
+aws:
+  xray:
+    enabled: true
+    sampling-rules-path: /sampling-rules.json
+    tracing-filter:
+      enabled: true
+      url-patterns:
+        - "/*"
+      order: 1
+    observability-filter:
+      enabled: true
+      url-patterns:
+        - "/api/*"
+      order: 2
